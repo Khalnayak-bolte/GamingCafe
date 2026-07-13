@@ -36,19 +36,19 @@ export const StaggerItem = ({ children, className="" }) => (
 export const StatCard = ({ label, value, icon, sub, color="cyan", delay=0 }) => {
   const gradients = {
     cyan:   "from-cyan-950/40 to-bg-card border-cyan-800/30",
-    violet: "from-purple-950/40 to-bg-card border-purple-800/30",
+    violet: "from-violet-950/40 to-bg-card border-violet-800/30",
     rose:   "from-rose-950/40 to-bg-card border-rose-800/30",
     gold:   "from-amber-950/40 to-bg-card border-amber-800/30",
   };
   const topbars = {
     cyan:   "from-neon-cyan to-neon-violet",
-    violet: "from-neon-violet to-neon-lavender",
+    violet: "from-neon-violet to-fuchsia-500",
     rose:   "from-neon-rose to-pink-500",
     gold:   "from-neon-gold to-yellow-500",
   };
   const vals = {
     cyan:   "text-cyan-300 text-glow-cyan",
-    violet: "text-purple-300 text-glow-violet",
+    violet: "text-violet-300 text-glow-violet",
     rose:   "text-rose-300",
     gold:   "text-amber-300",
   };
@@ -89,7 +89,7 @@ export const Badge = ({ status }) => {
     maintenance:"bg-slate-900/60 text-slate-400 border-slate-700/40",
     confirmed:  "bg-emerald-950/40 text-emerald-300 border-emerald-500/30",
     pending:    "bg-amber-950/40 text-amber-300 border-amber-500/30",
-    completed:  "bg-purple-950/40 text-purple-300 border-purple-700/30",
+    completed:  "bg-violet-950/40 text-violet-300 border-violet-700/30",
     cancelled:  "bg-rose-950/40 text-rose-300 border-rose-800/30",
     active:     "bg-emerald-950/40 text-emerald-300 border-emerald-500/30",
     inactive:   "bg-slate-950/60 text-slate-400 border-slate-800/40",
@@ -101,12 +101,12 @@ export const Badge = ({ status }) => {
     success:    "bg-emerald-950/40 text-emerald-300 border-emerald-500/30",
     refunded:   "bg-rose-950/40 text-rose-300 border-rose-800/30",
     Elite:      "bg-amber-950/40 text-amber-300 border-amber-600/40",
-    Pro:        "bg-purple-950/40 text-purple-300 border-purple-600/40",
+    Pro:        "bg-violet-950/40 text-violet-300 border-violet-600/40",
     Standard:   "bg-cyan-950/40 text-cyan-300 border-cyan-800/40",
   };
   const dots = {
     available:"bg-emerald-400", occupied:"bg-cyan-400", maintenance:"bg-slate-500",
-    confirmed:"bg-emerald-400", pending:"bg-amber-400", completed:"bg-purple-400", cancelled:"bg-rose-400",
+    confirmed:"bg-emerald-400", pending:"bg-amber-400", completed:"bg-violet-400", cancelled:"bg-rose-400",
     active:"bg-emerald-400", inactive:"bg-slate-500", leave:"bg-amber-400",
     ok:"bg-emerald-400", low:"bg-amber-400", critical:"bg-rose-400", out:"bg-rose-400",
     success:"bg-emerald-400", refunded:"bg-rose-400",

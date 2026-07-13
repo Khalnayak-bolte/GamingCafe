@@ -36,12 +36,12 @@ export default function Profile() {
   return (
     <div className="space-y-6">
       <FadeIn className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-2xl font-bold text-white shadow-neon-purple">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl font-bold text-white shadow-neon-cyan">
           {user?.avatar || "G"}
         </div>
         <div>
-          <h1 className="font-display text-lg font-bold text-purple-100">{user?.name}</h1>
-          <p className="text-sm text-purple-400/50">{user?.email}</p>
+          <h1 className="font-display text-lg font-bold text-slate-100">{user?.name}</h1>
+          <p className="text-sm text-cyan-400/50">{user?.email}</p>
         </div>
       </FadeIn>
 
@@ -59,12 +59,12 @@ export default function Profile() {
         <SectionHeader title="Membership" />
         <Card className="p-5 flex items-center justify-between flex-wrap gap-3">
           <div>
-            <div className="text-sm text-purple-200 font-semibold">{user?.tier} Member</div>
-            <div className="text-xs text-purple-400/50">Since {user?.joined ? new Date(user.joined).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : ""}</div>
+            <div className="text-sm text-slate-200 font-semibold">{user?.tier} Member</div>
+            <div className="text-xs text-cyan-400/50">Since {user?.joined ? new Date(user.joined).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : ""}</div>
           </div>
           <div className="text-right">
-            <div className="font-mono-game text-purple-300">{user?.points} pts</div>
-            <div className="text-xs text-purple-400/50">{user?.hours} hrs played</div>
+            <div className="font-mono-game text-cyan-300">{user?.points} pts</div>
+            <div className="text-xs text-cyan-400/50">{user?.hours} hrs played</div>
           </div>
         </Card>
       </div>

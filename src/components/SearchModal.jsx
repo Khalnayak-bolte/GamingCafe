@@ -63,36 +63,36 @@ export default function SearchModal({ isOpen, onClose, onNavigate }) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.92, opacity: 0, y: -20 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-xl glass border border-purple-700/30 rounded-2xl shadow-neon-purple overflow-hidden"
+            className="w-full max-w-xl glass border border-cyan-800/30 rounded-2xl shadow-neon-cyan overflow-hidden"
           >
             {/* Input */}
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-purple-900/40">
-              <Search size={16} className="text-purple-400 flex-shrink-0" />
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-cyan-950/40">
+              <Search size={16} className="text-cyan-400 flex-shrink-0" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search stations, members, inventory, menu..."
-                className="flex-1 bg-transparent outline-none text-sm text-purple-100 placeholder-purple-500/50"
+                className="flex-1 bg-transparent outline-none text-sm text-slate-200 placeholder-cyan-700/40"
               />
               {query && (
-                <button onClick={() => setQuery("")} className="text-purple-500 hover:text-purple-300">
+                <button onClick={() => setQuery("")} className="text-cyan-500 hover:text-cyan-300">
                   <X size={14} />
                 </button>
               )}
-              <kbd className="text-[10px] glass border border-purple-800/40 rounded px-1.5 py-0.5 font-mono text-purple-500/50">ESC</kbd>
+              <kbd className="text-[10px] glass border border-cyan-800/40 rounded px-1.5 py-0.5 font-mono text-cyan-500/50">ESC</kbd>
             </div>
 
             {/* Results */}
             <div className="max-h-80 overflow-y-auto">
               {query.trim() === "" && (
-                <div className="py-10 text-center text-purple-500/40 text-sm">
+                <div className="py-10 text-center text-cyan-500/40 text-sm">
                   Start typing to search across all data...
                 </div>
               )}
               {query.trim() !== "" && results.length === 0 && (
-                <div className="py-10 text-center text-purple-500/40 text-sm">
-                  No results for "<span className="text-purple-300">{query}</span>"
+                <div className="py-10 text-center text-cyan-500/40 text-sm">
+                  No results for "<span className="text-cyan-300">{query}</span>"
                 </div>
               )}
               {results.map((item, i) => (
@@ -102,14 +102,14 @@ export default function SearchModal({ isOpen, onClose, onNavigate }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04 }}
                   onClick={() => handleSelect(item)}
-                  className="w-full flex items-center gap-3 px-5 py-3 hover:bg-purple-900/25 transition-colors text-left border-b border-purple-900/20 last:border-0"
+                  className="w-full flex items-center gap-3 px-5 py-3 hover:bg-cyan-950/25 transition-colors text-left border-b border-cyan-950/20 last:border-0"
                 >
                   <span className="text-lg w-7 flex-shrink-0">{item.icon}</span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-purple-100 truncate">{item.label}</div>
-                    <div className="text-xs text-purple-400/50 truncate">{item.sub}</div>
+                    <div className="text-sm font-semibold text-slate-200 truncate">{item.label}</div>
+                    <div className="text-xs text-slate-500 truncate">{item.sub}</div>
                   </div>
-                  <span className="text-[10px] glass border border-purple-800/30 rounded px-2 py-0.5 text-purple-500/50 capitalize flex-shrink-0">
+                  <span className="text-[10px] glass border border-cyan-800/30 rounded px-2 py-0.5 text-cyan-500/50 capitalize flex-shrink-0">
                     {item.page}
                   </span>
                 </motion.button>
@@ -117,7 +117,7 @@ export default function SearchModal({ isOpen, onClose, onNavigate }) {
             </div>
 
             {/* Footer hint */}
-            <div className="px-5 py-2.5 border-t border-purple-900/30 flex gap-4 text-[10px] text-purple-600/50">
+            <div className="px-5 py-2.5 border-t border-cyan-950/30 flex gap-4 text-[10px] text-slate-500">
               <span>↵ to navigate</span>
               <span>ESC to close</span>
               <span>⌘K to toggle</span>

@@ -98,34 +98,36 @@ export default function Stations() {
     if (!selectedStation) return;
     try {
       const rate = selectedStation.rate;
-      const estimatedTotal = Math.round(rate * sessionHours);
+      const amount = rate * sessionHours;
 
-      // Start session: update station
-      const { error: stationErr } = await supabase
+      // Update station status to occupied
+      const { error: stationError } = await supabase
         .from("stations")
         .update({
           status: "occupied",
-          current_user_name: sessionUser.trim() || "Walk-in",
-          current_game: sessionGame.trim() || "CoD",
+          current_user_name: sessionUser.trim() || "Guest",
+          current_game: sessionGame.trim() || "Valorant",
           session_start_time: new Date().toISOString()
         })
         .eq("id", selectedStation.id);
 
-      if (stationErr) throw stationErr;
+      if (stationError) throw stationError;
 
-      // Log invoice/transaction
-      const timeStr = new Date().toLocaleTimeString("en-IN", { hour12: false, hour: '2-digit', minute: '2-digit' });
-      await supabase.from("transactions").insert({
-        txn_id: `TXN-${Date.now().toString().slice(-6)}`,
-        member_name: sessionUser.trim() || "Walk-in",
-        type: "Session",
-        amount: estimatedTotal,
-        method: sessionPayment,
-        time: timeStr,
-        status: "success"
-      });
+      // Log transaction
+      const { error: txnError } = await supabase
+        .from("transactions")
+        .insert({
+          txn_id: `TXN-${Date.now().toString().slice(-6)}`,
+          member_name: sessionUser.trim() || "Guest",
+          type: "Session",
+          amount,
+          method: sessionPayment,
+          status: "success"
+        });
 
-      toast("Session started!", "success");
+      if (txnError) throw txnError;
+
+      toast("Gaming session initialized!", "success");
       setSessionOpen(false);
       loadStations();
     } catch (err) {
@@ -134,9 +136,17 @@ export default function Stations() {
     }
   };
 
-  const endSession = async (id) => {
+  const endSession = async (station) => {
+    if (!station) return;
     try {
-      const { error } = await supabase
+      // Calculate final active billing if applicable
+      const start = new Date(station.session_start_time);
+      const now = new Date();
+      const hoursPlayed = Math.max(1, Math.ceil((now - start) / 3600000));
+      const amount = station.rate * hoursPlayed;
+
+      // Release station
+      const { error: stationError } = await supabase
         .from("stations")
         .update({
           status: "available",
@@ -144,9 +154,10 @@ export default function Stations() {
           current_game: null,
           session_start_time: null
         })
-        .eq("id", id);
+        .eq("id", station.id);
 
-      if (error) throw error;
+      if (stationError) throw stationError;
+
       toast("Session ended", "success");
       loadStations();
     } catch (err) {
@@ -157,7 +168,7 @@ export default function Stations() {
 
   if (loading && stList.length === 0) {
     return (
-      <div className="flex items-center justify-center py-20 text-purple-400 font-semibold">
+      <div className="flex items-center justify-center py-20 text-cyan-400 font-semibold">
         Syncing PC Stations...
       </div>
     );
@@ -167,10 +178,10 @@ export default function Stations() {
     <div className="space-y-6">
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Available"   value={stList.filter(s=>s.status==="available").length}   icon="🟢" color="purple" delay={0}    />
-        <StatCard label="Occupied"    value={stList.filter(s=>s.status==="occupied").length}    icon="🔵" color="pink"   delay={0.05} />
-        <StatCard label="Maintenance" value={stList.filter(s=>s.status==="maintenance").length} icon="🟠" color="rose"   delay={0.1}  />
-        <StatCard label="Total"       value={stList.length}                                     icon="💻" color="violet" delay={0.15} />
+        <StatCard label="Available"   value={stList.filter(s=>s.status==="available").length}   icon="🟢" color="cyan" delay={0}    />
+        <StatCard label="Occupied"    value={stList.filter(s=>s.status==="occupied").length}    icon="🔴" color="violet"   delay={0.05} />
+        <StatCard label="Maintenance" value={stList.filter(s=>s.status==="maintenance").length} icon="🟡" color="gold"   delay={0.1}  />
+        <StatCard label="Total"       value={stList.length}                                     icon="💻" color="cyan" delay={0.15} />
       </div>
 
       {/* Filters */}
@@ -180,8 +191,8 @@ export default function Stations() {
             <motion.button key={z} whileTap={{ scale: 0.95 }} onClick={() => setFilterZone(z)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 filterZone === z
-                  ? "bg-gradient-to-r from-neon-purple to-neon-pink text-white shadow-neon-sm"
-                  : "glass border border-purple-800/30 text-purple-400/60 hover:text-purple-300"
+                  ? "bg-gradient-to-r from-neon-cyan to-neon-violet text-black shadow-neon-sm font-extrabold"
+                  : "glass border border-cyan-900/30 text-cyan-400/60 hover:text-cyan-300"
               }`}>
               {z}
             </motion.button>
@@ -192,11 +203,11 @@ export default function Stations() {
 
       {/* Zones */}
       {stList.length === 0 ? (
-        <div className="text-center py-10 text-purple-400/50">No stations found. Create one to get started!</div>
+        <div className="text-center py-10 text-cyan-400/50">No stations found. Create one to get started!</div>
       ) : (
         [...new Set(filtered.map(s => s.zone))].map(zone => (
-          <div key={zone}>
-            <h3 className="text-[10px] font-bold tracking-[0.2em] text-purple-500/40 uppercase mb-3">{zone}</h3>
+          <div key={zone} className="mb-6">
+            <h3 className="text-[10px] font-bold tracking-[0.2em] text-cyan-500/40 uppercase mb-3">{zone}</h3>
             <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {filtered.filter(s => s.zone === zone).map(station => (
                 <StaggerItem key={station.id}>
@@ -214,7 +225,7 @@ export default function Stations() {
           <NeonBtn variant="secondary" onClick={() => setAddOpen(false)}>Cancel</NeonBtn>
           <NeonBtn onClick={handleAddStation}>Add Station</NeonBtn>
         </>}>
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormInput label="Station Name" placeholder="e.g. PC-17" value={addName} onChange={e => setAddName(e.target.value)} />
           <FormSelect label="Zone" value={addZone} onChange={e => setAddZone(e.target.value)}>
             <option>VIP Zone</option><option>Pro Zone</option><option>Standard Zone</option><option>Casual Zone</option>
@@ -223,7 +234,9 @@ export default function Stations() {
           <FormInput label="CPU" placeholder="e.g. i9-13900K" value={addCpu} onChange={e => setAddCpu(e.target.value)} />
           <FormInput label="RAM" placeholder="e.g. 32GB DDR5" value={addRam} onChange={e => setAddRam(e.target.value)} />
           <FormInput label="Monitor" placeholder='e.g. 27" 360Hz' value={addMonitor} onChange={e => setAddMonitor(e.target.value)} />
-          <FormInput label="Hourly Rate (₹)" type="number" placeholder="120" value={addRate} onChange={e => setAddRate(e.target.value)} />
+          <div className="sm:col-span-2">
+            <FormInput label="Hourly Rate (₹)" type="number" placeholder="120" value={addRate} onChange={e => setAddRate(e.target.value)} />
+          </div>
         </div>
       </Modal>
 
@@ -234,7 +247,7 @@ export default function Stations() {
           <NeonBtn onClick={handleStartSession}>▶ Start Session</NeonBtn>
         </>}>
         <FormInput label="Station" value={selectedStation?.name || ""} readOnly />
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormInput label="Member / Walk-in" placeholder="Name or leave blank..." value={sessionUser} onChange={e => setSessionUser(e.target.value)} />
           <FormSelect label="Duration" value={sessionHours} onChange={e => setSessionHours(Number(e.target.value))}>
             <option value={1}>1 Hour — ₹{selectedStation?.rate}</option>
@@ -247,8 +260,8 @@ export default function Stations() {
             <option>UPI</option><option>Cash</option><option>Card</option><option>Member Credits</option>
           </FormSelect>
         </div>
-        <div className="glass rounded-xl p-4 flex items-center justify-between border border-purple-800/30 mt-1">
-          <span className="text-sm text-purple-400/60">Estimated Total</span>
+        <div className="glass rounded-xl p-4 flex items-center justify-between border border-cyan-950/30 mt-1">
+          <span className="text-sm text-slate-400/60 font-semibold">Estimated Total</span>
           <span className="font-display text-2xl gradient-text">₹{(selectedStation?.rate || 0) * sessionHours}</span>
         </div>
       </Modal>
@@ -277,8 +290,8 @@ function StationCard({ station, onEnd, onStart }) {
     return () => clearInterval(interval);
   }, [station.status, station.session_start_time]);
 
-  const borderColor = station.status === "occupied" ? "border-purple-600/50" : station.status === "maintenance" ? "border-orange-600/40" : "border-purple-900/20";
-  const topBar = station.status === "occupied" ? "from-neon-purple to-neon-pink" : station.status === "maintenance" ? "from-orange-500 to-red-500" : "from-purple-900 to-purple-800";
+  const borderColor = station.status === "occupied" ? "border-cyan-600/50" : station.status === "maintenance" ? "border-amber-600/40" : "border-cyan-950/20";
+  const topBar = station.status === "occupied" ? "from-neon-cyan to-neon-violet" : station.status === "maintenance" ? "from-neon-gold to-yellow-500" : "from-emerald-500 to-neon-cyan";
 
   return (
     <motion.div
@@ -288,7 +301,7 @@ function StationCard({ station, onEnd, onStart }) {
     >
       <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${topBar}`} />
       {station.status === "occupied" && (
-        <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full opacity-10 bg-neon-purple" style={{ filter: "blur(20px)" }} />
+        <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full opacity-10 bg-neon-cyan" style={{ filter: "blur(20px)" }} />
       )}
 
       <div className="flex items-center justify-between mb-3">
@@ -299,47 +312,48 @@ function StationCard({ station, onEnd, onStart }) {
       <div className="space-y-1 mb-3">
         {[["GPU", station.spec.gpu], ["CPU", station.spec.cpu], ["RAM", station.spec.ram], ["Monitor", station.spec.monitor]].map(([k, v]) => (
           <div key={k} className="flex justify-between text-xs">
-            <span className="text-purple-500/50">{k}</span>
-            <span className="text-purple-300/70 font-mono-game">{v}</span>
+            <span className="text-cyan-500/50">{k}</span>
+            <span className="text-slate-300/70 font-mono-game">{v}</span>
           </div>
         ))}
       </div>
 
       {station.status === "occupied" && (
         <div className="space-y-2">
-          <div className="h-px bg-purple-900/40" />
+          <div className="h-px bg-cyan-950/40" />
           <motion.div
             animate={{ opacity: [1, 0.6, 1] }} transition={{ repeat: Infinity, duration: 1.5 }}
             className="text-center font-mono-game text-xl font-bold gradient-text"
           >
             {elapsed}
           </motion.div>
-          <div className="flex items-center gap-1.5 text-xs text-purple-400/60">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400/60">
             <span>👤</span><span>{station.current_user_name || "Guest"}</span>
             <span className="ml-auto">🎮</span><span>{station.current_game || "Valorant"}</span>
           </div>
-          <div className="flex mt-3 gap-2">
-            <NeonBtn size="sm" variant="danger" className="w-full justify-center"
-              onClick={() => onEnd(station.id)}>End Session</NeonBtn>
-          </div>
+          <NeonBtn variant="danger" size="sm" className="w-full justify-center mt-1" onClick={() => onEnd(station)}>
+            End Session
+          </NeonBtn>
         </div>
       )}
 
       {station.status === "available" && (
         <div className="space-y-2">
-          <div className="h-px bg-purple-900/40" />
-          <div className="text-center text-xs text-purple-500/50">₹{station.rate}/hr</div>
-          <NeonBtn className="w-full justify-center" onClick={() => onStart(station)}>▶ Start Session</NeonBtn>
+          <div className="h-px bg-cyan-950/40" />
+          <div className="text-center text-xs text-slate-500">₹{station.rate}/hr</div>
+          <NeonBtn size="sm" className="w-full justify-center" onClick={() => onStart(station)}>
+            Start Session
+          </NeonBtn>
         </div>
       )}
 
       {station.status === "maintenance" && (
         <div className="space-y-2">
-          <div className="h-px bg-purple-900/40" />
-          <div className="flex items-center justify-center gap-2 text-sm text-orange-400/80 py-1">
-            <motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2, ease: "linear" }}>🔧</motion.span>
-            Under Maintenance
-          </div>
+          <div className="h-px bg-cyan-950/40" />
+          <div className="text-center text-xs text-amber-500/60 font-semibold py-1">Under Maintenance</div>
+          <NeonBtn variant="secondary" size="sm" className="w-full justify-center" onClick={() => onEnd(station)}>
+            End Maintenance
+          </NeonBtn>
         </div>
       )}
     </motion.div>

@@ -93,7 +93,7 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
                       whileTap={{ scale: 0.98 }}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all relative group
                         ${isActive
-                          ? "bg-gradient-to-r from-cyan-950/60 to-purple-950/30 text-cyan-200 border border-cyan-800/30 shadow-neon-sm"
+                          ? "bg-gradient-to-r from-cyan-950/60 to-violet-950/30 text-cyan-200 border border-cyan-800/30 shadow-neon-sm"
                           : "text-cyan-400/60 hover:text-cyan-300 hover:bg-cyan-950/20"
                         }`}
                     >

@@ -77,15 +77,15 @@ export default function MyBookings() {
   const list = tab === "Upcoming" ? upcoming : past;
 
   if (loading && bookings.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Retrieving your bookings...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Retrieving your bookings...</div>;
   }
 
   return (
     <div className="space-y-5">
       <FadeIn className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-lg font-bold text-purple-100">My Bookings</h1>
-          <p className="text-sm text-purple-400/50 mt-1">Track your sessions</p>
+          <h1 className="font-display text-lg font-bold text-slate-100">My Bookings</h1>
+          <p className="text-sm text-cyan-400/50 mt-1">Track your sessions</p>
         </div>
         <NeonBtn onClick={() => navigate("/book")}>+ New Booking</NeonBtn>
       </FadeIn>
@@ -95,8 +95,8 @@ export default function MyBookings() {
           <button key={t} onClick={() => setTab(t)}
             className={`px-4 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
               tab === t
-                ? "bg-gradient-to-r from-purple-900/60 to-pink-900/30 text-purple-200 border-purple-600/40"
-                : "text-purple-400/50 border-purple-900/30 hover:text-purple-300"
+                ? "bg-gradient-to-r from-cyan-950/60 to-violet-950/30 text-slate-200 border-cyan-800/40"
+                : "text-cyan-400/50 border-cyan-950/30 hover:text-cyan-300"
             }`}>
             {t}
           </button>
@@ -111,7 +111,7 @@ export default function MyBookings() {
           </StaggerItem>
         ))}
         {list.length === 0 && (
-          <p className="text-sm text-purple-400/50 text-center py-10">No {tab.toLowerCase()} bookings yet.</p>
+          <p className="text-sm text-cyan-400/50 text-center py-10">No {tab.toLowerCase()} bookings yet.</p>
         )}
       </StaggerList>
     </div>

@@ -107,37 +107,37 @@ export function Inventory() {
   };
 
   if (loading && items.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Syncing inventory...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Syncing inventory...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Items"     value={items.length}                                     icon="📦" color="purple" delay={0} />
-        <StatCard label="Inventory Value" value={`₹${Math.round(totalVal/1000)}K`}                icon="💎" color="pink"   delay={0.05} />
+        <StatCard label="Total Items"     value={items.length}                                     icon="📦" color="cyan" delay={0} />
+        <StatCard label="Inventory Value" value={`₹${Math.round(totalVal/1000)}K`}                icon="💎" color="gold"   delay={0.05} />
         <StatCard label="Low / Critical"  value={items.filter(i=>["low","critical"].includes(i.status)).length} icon="⚠️" color="rose" delay={0.1} />
-        <StatCard label="Out of Stock"    value={items.filter(i=>i.status==="out").length}         icon="❌" color="violet" delay={0.15} />
+        <StatCard label="Out of Stock"    value={items.filter(i=>i.status==="out").length}         icon="❌" color="gold" delay={0.15} />
       </div>
 
       <FadeIn delay={0.2}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30 flex-wrap gap-3">
-            <h2 className="font-display text-sm font-bold tracking-widest text-purple-200/80 uppercase">Inventory Items</h2>
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30 flex-wrap gap-3">
+            <h2 className="font-display text-sm font-bold tracking-widest text-cyan-300/70 uppercase">Inventory Items</h2>
             <div className="flex gap-3 flex-wrap">
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="🔍 Search items..."
-                className="bg-bg-secondary border border-purple-900/40 rounded-xl px-4 py-2 text-sm text-purple-200 placeholder-purple-500/40 focus:outline-none focus:border-purple-500 w-48" />
+                className="bg-bg-secondary border border-cyan-950/40 rounded-xl px-4 py-2 text-sm text-slate-200 placeholder-cyan-700/40 focus:outline-none focus:border-cyan-500 w-48" />
               <NeonBtn onClick={() => setAddOpen(true)}>+ Add Item</NeonBtn>
             </div>
           </div>
           <DataTable headers={["Item", "Category", "Qty", "Min", "Unit Price", "Total Value", "Status", "Actions"]}>
             {filtered.map((item) => (
               <TR key={item.id}>
-                <TD><span className="font-semibold text-purple-100">{item.name}</span></TD>
-                <TD><span className="text-purple-400/60">{item.category}</span></TD>
+                <TD><span className="font-semibold text-slate-100">{item.name}</span></TD>
+                <TD><span className="text-cyan-400/60">{item.category}</span></TD>
                 <TD><span className={`font-mono-game font-bold ${item.qty===0?"text-red-400":item.qty<=item.min?"text-yellow-400":"text-green-400"}`}>{item.qty}</span></TD>
-                <TD><span className="font-mono-game text-purple-400/40">{item.min}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400/40">{item.min}</span></TD>
                 <TD><span className="font-mono-game">₹{item.price.toLocaleString()}</span></TD>
-                <TD><span className="font-mono-game text-purple-400">₹{(item.qty*item.price).toLocaleString()}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400">₹{(item.qty*item.price).toLocaleString()}</span></TD>
                 <TD><Badge status={item.status} /></TD>
                 <TD>
                   <div className="flex gap-2">
@@ -147,7 +147,7 @@ export function Inventory() {
               </TR>
             ))}
             {filtered.length === 0 && (
-              <TR><TD colSpan={8} className="text-center py-6 text-purple-400/40 text-xs">No items found</TD></TR>
+              <TR><TD colSpan={8} className="text-center py-6 text-cyan-400/40 text-xs">No items found</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -257,25 +257,25 @@ export function Menu() {
   };
 
   if (loading && items.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Syncing cafe menu...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Syncing cafe menu...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Items"     value={items.length}                         icon="🍽️" color="purple" delay={0} />
-        <StatCard label="Available"       value={items.filter(m=>m.available).length}  icon="✅" color="pink"   delay={0.05} />
+        <StatCard label="Total Items"     value={items.length}                         icon="🍽️" color="cyan" delay={0} />
+        <StatCard label="Available"       value={items.filter(m=>m.available).length}  icon="✅" color="gold"   delay={0.05} />
         <StatCard label="Popular Items"   value={items.filter(m=>m.popular).length}    icon="🔥" color="rose"   delay={0.1} />
-        <StatCard label="Menu Sections"   value={cats.length - 1}                      icon="🍔" color="violet" delay={0.15} />
+        <StatCard label="Menu Sections"   value={cats.length - 1}                      icon="🍔" color="gold" delay={0.15} />
       </div>
 
       <FadeIn delay={0.2}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30 flex-wrap gap-3">
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30 flex-wrap gap-3">
             <div className="flex gap-2">
               {cats.map(c => (
                 <motion.button key={c} whileTap={{ scale: 0.95 }} onClick={() => setCat(c)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${catFilter===c ? "bg-gradient-to-r from-neon-purple to-neon-pink text-white" : "glass border border-purple-800/30 text-purple-400/60 hover:text-purple-300"}`}>
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${catFilter===c ? "bg-gradient-to-r from-neon-cyan to-neon-violet text-white" : "glass border border-cyan-900/30 text-cyan-400/60 hover:text-cyan-300"}`}>
                   {c}
                 </motion.button>
               ))}
@@ -289,18 +289,18 @@ export function Menu() {
                 <TR key={item.id}>
                   <TD>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-purple-100">{item.name}</span>
+                      <span className="font-semibold text-slate-100">{item.name}</span>
                       {item.popular && <span className="text-[10px] bg-yellow-900/40 text-yellow-300 border border-yellow-700/30 px-1.5 py-0.5 rounded-full font-bold">🔥 HOT</span>}
                     </div>
                   </TD>
-                  <TD><span className="text-purple-400/60">{item.category}</span></TD>
-                  <TD><span className="font-mono-game text-purple-300">₹{item.price}</span></TD>
-                  <TD><span className="font-mono-game text-purple-400/50">₹{item.cost}</span></TD>
+                  <TD><span className="text-cyan-400/60">{item.category}</span></TD>
+                  <TD><span className="font-mono-game text-cyan-300">₹{item.price}</span></TD>
+                  <TD><span className="font-mono-game text-cyan-400/50">₹{item.cost}</span></TD>
                   <TD>
                     <div className="flex items-center gap-2">
                       <span className={`font-mono-game font-bold text-sm ${margin>50?"text-green-400":margin>30?"text-yellow-400":"text-red-400"}`}>{margin}%</span>
-                      <div className="w-12 h-1 bg-purple-900/40 rounded-full overflow-hidden">
-                        <div className="h-full rounded-full bg-gradient-to-r from-neon-purple to-neon-pink" style={{width:`${margin}%`}} />
+                      <div className="w-12 h-1 bg-cyan-950/40 rounded-full overflow-hidden">
+                        <div className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet" style={{width:`${margin}%`}} />
                       </div>
                     </div>
                   </TD>
@@ -310,7 +310,7 @@ export function Menu() {
               );
             })}
             {filtered.length === 0 && (
-              <TR><TD colSpan={7} className="text-center py-6 text-purple-400/40 text-xs">No menu items found</TD></TR>
+              <TR><TD colSpan={7} className="text-center py-6 text-cyan-400/40 text-xs">No menu items found</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -439,24 +439,24 @@ export function Bookings() {
   const filtered = statusFilter === "All Status" ? bList : bList.filter(b => b.status.toLowerCase() === statusFilter.toLowerCase());
 
   if (loading && bList.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Syncing bookings...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Syncing bookings...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Bookings" value={bList.length}                                  icon="📅" color="purple" delay={0} />
-        <StatCard label="Confirmed"      value={bList.filter(b=>b.status==="confirmed").length} icon="✅" color="pink"   delay={0.05} />
-        <StatCard label="Pending"        value={bList.filter(b=>b.status==="pending").length}   icon="⏳" color="violet" delay={0.1} />
+        <StatCard label="Total Bookings" value={bList.length}                                  icon="📅" color="cyan" delay={0} />
+        <StatCard label="Confirmed"      value={bList.filter(b=>b.status==="confirmed").length} icon="✅" color="gold"   delay={0.05} />
+        <StatCard label="Pending"        value={bList.filter(b=>b.status==="pending").length}   icon="⏳" color="gold" delay={0.1} />
         <StatCard label="Cancelled"      value={bList.filter(b=>b.status==="cancelled").length} icon="❌" color="rose"   delay={0.15} />
       </div>
 
       <FadeIn delay={0.2}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30 flex-wrap gap-3">
-            <h2 className="font-display text-sm font-bold tracking-widest text-purple-200/80 uppercase">All Bookings</h2>
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30 flex-wrap gap-3">
+            <h2 className="font-display text-sm font-bold tracking-widest text-cyan-300/70 uppercase">All Bookings</h2>
             <div className="flex gap-3">
-              <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="bg-bg-secondary border border-purple-900/40 rounded-xl px-3 py-2 text-sm text-purple-200 focus:outline-none">
+              <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="bg-bg-secondary border border-cyan-950/40 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none">
                 <option>All Status</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option>
               </select>
               <NeonBtn onClick={() => setAddOpen(true)}>+ New Booking</NeonBtn>
@@ -465,14 +465,14 @@ export function Bookings() {
           <DataTable headers={["ID","Member","Station","Date","Time","Duration","Game","Amount","Status","Actions"]}>
             {filtered.map(b => (
               <TR key={b.id}>
-                <TD><span className="font-mono-game text-purple-400 text-xs">{b.id.slice(-6).toUpperCase()}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400 text-xs">{b.id.slice(-6).toUpperCase()}</span></TD>
                 <TD>{b.member_name}</TD>
-                <TD><span className="font-mono-game text-purple-400">{b.station_name}</span></TD>
-                <TD><span className="text-purple-400/60">{b.date}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400">{b.station_name}</span></TD>
+                <TD><span className="text-cyan-400/60">{b.date}</span></TD>
                 <TD><span className="font-mono-game">{b.time}</span></TD>
                 <TD>{b.duration}h</TD>
-                <TD><span className="text-purple-400/60">{b.game}</span></TD>
-                <TD><span className="font-mono-game text-purple-300">₹{b.amount}</span></TD>
+                <TD><span className="text-cyan-400/60">{b.game}</span></TD>
+                <TD><span className="font-mono-game text-cyan-300">₹{b.amount}</span></TD>
                 <TD><Badge status={b.status} /></TD>
                 <TD>
                   <div className="flex gap-1.5">
@@ -483,7 +483,7 @@ export function Bookings() {
               </TR>
             ))}
             {filtered.length === 0 && (
-              <TR><TD colSpan={10} className="text-center py-6 text-purple-400/40 text-xs">No bookings found</TD></TR>
+              <TR><TD colSpan={10} className="text-center py-6 text-cyan-400/40 text-xs">No bookings found</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -582,25 +582,25 @@ export function Members() {
   const filtered = membersList.filter(m => m.name.toLowerCase().includes(search.toLowerCase()));
 
   if (loading && membersList.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Syncing members...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Syncing members...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Members" value={membersList.length}                               icon="👥" color="purple" delay={0} />
+        <StatCard label="Total Members" value={membersList.length}                               icon="👥" color="cyan" delay={0} />
         <StatCard label="Elite"         value={membersList.filter(m=>m.tier==="Elite").length}   icon="👑" color="rose"   delay={0.05} />
-        <StatCard label="Pro"           value={membersList.filter(m=>m.tier==="Pro").length}     icon="⚡" color="pink"   delay={0.1} />
-        <StatCard label="Standard"      value={membersList.filter(m=>m.tier==="Standard").length}icon="🎮" color="violet" delay={0.15} />
+        <StatCard label="Pro"           value={membersList.filter(m=>m.tier==="Pro").length}     icon="⚡" color="gold"   delay={0.1} />
+        <StatCard label="Standard"      value={membersList.filter(m=>m.tier==="Standard").length}icon="🎮" color="gold" delay={0.15} />
       </div>
 
       <FadeIn delay={0.2}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30 flex-wrap gap-3">
-            <h2 className="font-display text-sm font-bold tracking-widest text-purple-200/80 uppercase">Member Directory</h2>
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30 flex-wrap gap-3">
+            <h2 className="font-display text-sm font-bold tracking-widest text-cyan-300/70 uppercase">Member Directory</h2>
             <div className="flex gap-3">
               <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="🔍 Search members..."
-                className="bg-bg-secondary border border-purple-900/40 rounded-xl px-4 py-2 text-sm text-purple-200 placeholder-purple-500/40 focus:outline-none focus:border-purple-500 w-44" />
+                className="bg-bg-secondary border border-cyan-950/40 rounded-xl px-4 py-2 text-sm text-slate-200 placeholder-cyan-700/40 focus:outline-none focus:border-cyan-500 w-44" />
               <NeonBtn onClick={() => setAddOpen(true)}>+ Add Member</NeonBtn>
             </div>
           </div>
@@ -609,25 +609,25 @@ export function Members() {
               <TR key={m.id}>
                 <TD>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
                       {m.name.split(" ").map(n=>n[0]).join("")}
                     </div>
                     <div>
-                      <div className="font-semibold text-purple-100 text-sm">{m.name}</div>
-                      <div className="text-xs text-purple-500/50">{m.email}</div>
+                      <div className="font-semibold text-slate-100 text-sm">{m.name}</div>
+                      <div className="text-xs text-slate-500">{m.email}</div>
                     </div>
                   </div>
                 </TD>
                 <TD><Badge status={m.tier} /></TD>
                 <TD><span className="font-mono-game">{m.hours}h</span></TD>
-                <TD><span className="font-mono-game text-purple-300">₹{m.spent.toLocaleString()}</span></TD>
+                <TD><span className="font-mono-game text-cyan-300">₹{m.spent.toLocaleString()}</span></TD>
                 <TD><span className="font-mono-game text-yellow-400">{m.points.toLocaleString()}</span></TD>
-                <TD><span className="text-purple-400/50">{new Date(m.joined).toLocaleDateString("en-IN", { month: 'short', year: 'numeric' })}</span></TD>
+                <TD><span className="text-cyan-400/50">{new Date(m.joined).toLocaleDateString("en-IN", { month: 'short', year: 'numeric' })}</span></TD>
                 <TD><Badge status={m.status} /></TD>
               </TR>
             ))}
             {filtered.length === 0 && (
-              <TR><TD colSpan={7} className="text-center py-6 text-purple-400/40 text-xs">No members found</TD></TR>
+              <TR><TD colSpan={7} className="text-center py-6 text-cyan-400/40 text-xs">No members found</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -719,22 +719,22 @@ export function Staff() {
   const totalPayroll = staffList.reduce((s, e) => s + e.salary, 0);
 
   if (loading && staffList.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Syncing staff roster...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Syncing staff roster...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Staff"     value={staffList.length}                               icon="🧑‍💼" color="purple" delay={0} />
-        <StatCard label="On Duty"         value={staffList.filter(s=>s.status==="active").length} icon="✅"  color="pink"   delay={0.05} />
-        <StatCard label="On Leave"        value={staffList.filter(s=>s.status==="leave").length}  icon="🏖️" color="violet" delay={0.1} />
+        <StatCard label="Total Staff"     value={staffList.length}                               icon="🧑‍💼" color="cyan" delay={0} />
+        <StatCard label="On Duty"         value={staffList.filter(s=>s.status==="active").length} icon="✅"  color="gold"   delay={0.05} />
+        <StatCard label="On Leave"        value={staffList.filter(s=>s.status==="leave").length}  icon="🏖️" color="gold" delay={0.1} />
         <StatCard label="Monthly Payroll" value={`₹${(totalPayroll/1000).toFixed(0)}K`}          icon="💰"  color="rose"   delay={0.15} />
       </div>
 
       <FadeIn delay={0.2}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30 flex-wrap gap-3">
-            <h2 className="font-display text-sm font-bold tracking-widest text-purple-200/80 uppercase">Staff Roster</h2>
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30 flex-wrap gap-3">
+            <h2 className="font-display text-sm font-bold tracking-widest text-cyan-300/70 uppercase">Staff Roster</h2>
             <NeonBtn onClick={() => setAddOpen(true)}>+ Add Staff</NeonBtn>
           </div>
           <DataTable headers={["Employee","Role","Shift","Salary","Joined","Status"]}>
@@ -742,31 +742,31 @@ export function Staff() {
               <TR key={emp.id}>
                 <TD>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-700 to-pink-700 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-700 to-violet-700 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
                       {emp.name.split(" ").map(n=>n[0]).join("")}
                     </div>
                     <div>
-                      <div className="font-semibold text-purple-100 text-sm">{emp.name}</div>
-                      <div className="text-xs text-purple-500/50">{emp.phone}</div>
+                      <div className="font-semibold text-slate-100 text-sm">{emp.name}</div>
+                      <div className="text-xs text-slate-500">{emp.phone}</div>
                     </div>
                   </div>
                 </TD>
-                <TD><span className="text-purple-300">{emp.role}</span></TD>
+                <TD><span className="text-cyan-300">{emp.role}</span></TD>
                 <TD>
                   <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border
                     ${emp.shift==="Morning"?"bg-yellow-900/30 text-yellow-300 border-yellow-700/30":
-                      emp.shift==="Evening"?"bg-purple-900/40 text-purple-300 border-purple-600/30":
+                      emp.shift==="Evening"?"bg-cyan-950/40 text-cyan-300 border-cyan-800/30":
                       "bg-blue-900/30 text-blue-300 border-blue-700/30"}`}>
                     {emp.shift}
                   </span>
                 </TD>
                 <TD><span className="font-mono-game">₹{emp.salary.toLocaleString()}</span></TD>
-                <TD><span className="text-purple-400/50">{emp.joined}</span></TD>
+                <TD><span className="text-cyan-400/50">{emp.joined}</span></TD>
                 <TD><Badge status={emp.status === "active" ? "active" : "leave"} /></TD>
               </TR>
             ))}
             {staffList.length === 0 && (
-              <TR><TD colSpan={6} className="text-center py-6 text-purple-400/40 text-xs">No staff found</TD></TR>
+              <TR><TD colSpan={6} className="text-center py-6 text-cyan-400/40 text-xs">No staff found</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -844,15 +844,15 @@ export function Reports() {
   });
 
   if (loading && txns.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Generating report logs...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Generating report logs...</div>;
   }
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Revenue"   value={`₹${(totalRev/1000).toFixed(1)}K`}  icon="💰" sub="Real-time live billing" color="purple" delay={0} />
-        <StatCard label="Sessions Run"     value={totalSessions}    icon="🎮" sub="All time sessions log"           color="pink"   delay={0.05} />
-        <StatCard label="Registered Users" value={membersCount}     icon="👥" sub="Member accounts count"            color="violet" delay={0.1} />
+        <StatCard label="Total Revenue"   value={`₹${(totalRev/1000).toFixed(1)}K`}  icon="💰" sub="Real-time live billing" color="cyan" delay={0} />
+        <StatCard label="Sessions Run"     value={totalSessions}    icon="🎮" sub="All time sessions log"           color="gold"   delay={0.05} />
+        <StatCard label="Registered Users" value={membersCount}     icon="👥" sub="Member accounts count"            color="gold" delay={0.1} />
         <StatCard label="Avg Booking Fee" value={`₹${totalSessions > 0 ? Math.round(totalRev/totalSessions) : 120}`} icon="📈"                             color="rose"   delay={0.15} />
       </div>
 
@@ -879,13 +879,13 @@ export function Reports() {
               {[["Gaming Sessions",68,"#BF00FF",`₹${(totalRev * 0.68).toFixed(0)}`],["Food & Beverages",18,"#FF00AA",`₹${(totalRev * 0.18).toFixed(0)}`],["Memberships",10,"#7C3AED",`₹${(totalRev * 0.10).toFixed(0)}`],["Merchandise",4,"#EC4899",`₹${(totalRev * 0.04).toFixed(0)}`]].map(([l,pct,c,val])=>(
                 <div key={l}>
                   <div className="flex justify-between text-sm mb-1.5">
-                    <span className="text-purple-200/70">{l}</span>
+                    <span className="text-slate-200/70">{l}</span>
                     <div className="flex gap-3">
                       <span className="font-mono-game" style={{color:c}}>{val}</span>
-                      <span className="font-mono-game text-purple-500/50">{pct}%</span>
+                      <span className="font-mono-game text-slate-500">{pct}%</span>
                     </div>
                   </div>
-                  <div className="w-full h-2 bg-purple-900/30 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-cyan-950/30 rounded-full overflow-hidden">
                     <motion.div initial={{width:0}} animate={{width:`${pct}%`}} transition={{duration:1,ease:"easeOut"}}
                       className="h-full rounded-full" style={{background:c}} />
                   </div>
@@ -898,31 +898,31 @@ export function Reports() {
 
       <FadeIn delay={0.3}>
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-purple-900/30">
-            <h2 className="font-display text-sm font-bold tracking-widest text-purple-200/80 uppercase">Transaction History</h2>
+          <div className="flex items-center justify-between p-5 border-b border-cyan-950/30">
+            <h2 className="font-display text-sm font-bold tracking-widest text-cyan-300/70 uppercase">Transaction History</h2>
             <NeonBtn variant="secondary" size="sm" onClick={() => { exportCSV("transactions", txns.map(t => ({ ID:t.id, Member:t.member_name, Type:t.type, Amount:t.amount, Method:t.method, Time:t.time, Status:t.status }))); toast("CSV exported!", "success"); }}>📥 Export CSV</NeonBtn>
           </div>
           <DataTable headers={["TXN ID","Member","Type","Amount","Method","Time","Status"]}>
             {txns.map(t => (
               <TR key={t.id}>
-                <TD><span className="font-mono-game text-purple-400 text-xs">{t.txn_id}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400 text-xs">{t.txn_id}</span></TD>
                 <TD>{t.member_name}</TD>
                 <TD>
                   <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
-                    ${t.type==="Session"?"bg-purple-900/40 text-purple-300":
+                    ${t.type==="Session"?"bg-cyan-950/40 text-cyan-300":
                       t.type==="Food"?"bg-green-900/30 text-green-300":
                       t.type==="Membership"?"bg-pink-900/30 text-pink-300":"bg-orange-900/30 text-orange-300"}`}>
                     {t.type}
                   </span>
                 </TD>
-                <TD><span className="font-mono-game text-purple-300">₹{t.amount}</span></TD>
-                <TD><span className="text-purple-400/60">{t.method}</span></TD>
-                <TD><span className="font-mono-game text-purple-400/50">{t.time}</span></TD>
+                <TD><span className="font-mono-game text-cyan-300">₹{t.amount}</span></TD>
+                <TD><span className="text-cyan-400/60">{t.method}</span></TD>
+                <TD><span className="font-mono-game text-cyan-400/50">{t.time}</span></TD>
                 <TD><Badge status={t.status} /></TD>
               </TR>
             ))}
             {txns.length === 0 && (
-              <TR><TD colSpan={7} className="text-center py-6 text-purple-400/40 text-xs">No transactions logged</TD></TR>
+              <TR><TD colSpan={7} className="text-center py-6 text-cyan-400/40 text-xs">No transactions logged</TD></TR>
             )}
           </DataTable>
         </Card>
@@ -981,10 +981,10 @@ export function Settings() {
             <SectionHeader title="💰 Hourly Rates" />
             {[["VIP Zone (RTX 4090)",120],["Pro Zone (RTX 4080)",100],["Standard Zone (RTX 4070)",80],["Casual Zone",70]].map(([l,r])=>(
               <div key={l} className="mb-4">
-                <label className="block text-xs font-semibold tracking-widest text-purple-300/60 uppercase mb-1.5">{l}</label>
+                <label className="block text-xs font-semibold tracking-widest text-cyan-300/60 uppercase mb-1.5">{l}</label>
                 <div className="flex items-center gap-3">
-                  <input type="number" defaultValue={r} className="flex-1 bg-bg-secondary border border-purple-900/40 rounded-xl px-4 py-2.5 text-sm text-purple-100 focus:outline-none focus:border-purple-500" />
-                  <span className="text-purple-400/50 text-sm whitespace-nowrap">₹/hour</span>
+                  <input type="number" defaultValue={r} className="flex-1 bg-bg-secondary border border-cyan-950/40 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500" />
+                  <span className="text-cyan-400/50 text-sm whitespace-nowrap">₹/hour</span>
                 </div>
               </div>
             ))}
@@ -999,8 +999,8 @@ export function Settings() {
             <SectionHeader title="🔔 Notifications" />
             <div className="space-y-1">
               {NOTIFS.map((n, i) => (
-                <div key={n} className="flex items-center justify-between py-3 border-b border-purple-900/20 last:border-0">
-                  <span className="text-sm text-purple-200/70">{n}</span>
+                <div key={n} className="flex items-center justify-between py-3 border-b border-cyan-950/20 last:border-0">
+                  <span className="text-sm text-slate-200/70">{n}</span>
                   <Toggle on={notifs[i]} onChange={() => toggleNotif(i)} />
                 </div>
               ))}
@@ -1018,8 +1018,8 @@ export function Settings() {
             ].map(([tier,c,req,perks])=>(
               <motion.div key={tier} whileHover={{x:2}} className="mb-3 p-3 glass rounded-xl border-l-4" style={{borderLeftColor:c}}>
                 <div className="font-semibold mb-1" style={{color:c}}>{tier}</div>
-                <div className="text-xs text-purple-500/50 mb-0.5">Requirement: {req}</div>
-                <div className="text-xs text-purple-300/50">{perks}</div>
+                <div className="text-xs text-slate-500 mb-0.5">Requirement: {req}</div>
+                <div className="text-xs text-cyan-300/50">{perks}</div>
               </motion.div>
             ))}
           </Card>

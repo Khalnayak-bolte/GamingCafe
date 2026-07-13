@@ -56,13 +56,13 @@ export default function Login() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-sm glass rounded-2xl border border-purple-900/30 p-6">
+        className="relative z-10 w-full max-w-sm glass rounded-2xl border border-cyan-950/30 p-6">
         <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-2xl shadow-neon-purple mb-3">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl shadow-neon-cyan mb-3">
             🎮
           </div>
           <h1 className="font-display text-lg font-bold gradient-text tracking-wider">NEON ARENA</h1>
-          <p className="text-xs text-purple-400/50 mt-1">Welcome back, gamer</p>
+          <p className="text-xs text-cyan-400/50 mt-1">Welcome back, gamer</p>
         </div>
 
         <div>
@@ -83,11 +83,11 @@ export default function Login() {
           </NeonBtn>
         </div>
 
-        <p className="text-center text-xs text-purple-400/50 mt-5">
-          New here? <Link to="/signup" className="text-purple-300 hover:text-purple-200 font-semibold">Create an account</Link>
+        <p className="text-center text-xs text-cyan-400/50 mt-5">
+          New here? <Link to="/signup" className="text-cyan-300 hover:text-slate-200 font-semibold">Create an account</Link>
         </p>
-        <p className="text-center text-[10px] text-purple-500/30 mt-3">
-          <Link to="/admin" className="hover:text-purple-400/60">Staff / Admin login →</Link>
+        <p className="text-center text-[10px] text-cyan-500/30 mt-3">
+          <Link to="/admin" className="hover:text-cyan-400/60">Staff / Admin login →</Link>
         </p>
       </motion.div>
     </div>

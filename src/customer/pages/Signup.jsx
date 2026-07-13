@@ -50,15 +50,15 @@ export default function Signup() {
           style={{ background: "radial-gradient(circle, rgba(191,0,255,0.08) 0%, transparent 70%)" }} />
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          className="relative z-10 w-full max-w-sm glass rounded-2xl border border-purple-900/30 p-6 text-center">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-2xl shadow-neon-purple mb-4 animate-bounce">
+          className="relative z-10 w-full max-w-sm glass rounded-2xl border border-cyan-950/30 p-6 text-center">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl shadow-neon-cyan mb-4 animate-bounce">
             📬
           </div>
           <h1 className="font-display text-lg font-bold gradient-text tracking-wider mb-2">VERIFY YOUR EMAIL</h1>
-          <p className="text-sm text-purple-200/80 mb-4 leading-relaxed">
-            We have sent a verification link to <b className="text-purple-300">{form.email}</b>.
+          <p className="text-sm text-cyan-300/70 mb-4 leading-relaxed">
+            We have sent a verification link to <b className="text-cyan-300">{form.email}</b>.
           </p>
-          <div className="text-xs text-purple-400/50 mb-6 leading-relaxed">
+          <div className="text-xs text-cyan-400/50 mb-6 leading-relaxed">
             Please click the link inside the email to activate your account and gain access to Neon Arena.
           </div>
           <NeonBtn className="w-full justify-center" size="lg" onClick={() => navigate("/login")}>
@@ -76,13 +76,13 @@ export default function Signup() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-sm glass rounded-2xl border border-purple-900/30 p-6">
+        className="relative z-10 w-full max-w-sm glass rounded-2xl border border-cyan-950/30 p-6">
         <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-2xl shadow-neon-purple mb-3">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl shadow-neon-cyan mb-3">
             🎮
           </div>
           <h1 className="font-display text-lg font-bold gradient-text tracking-wider">JOIN NEON ARENA</h1>
-          <p className="text-xs text-purple-400/50 mt-1">Create your gamer account</p>
+          <p className="text-xs text-cyan-400/50 mt-1">Create your gamer account</p>
         </div>
 
         <div>
@@ -103,8 +103,8 @@ export default function Signup() {
           </NeonBtn>
         </div>
 
-        <p className="text-center text-xs text-purple-400/50 mt-5">
-          Already a member? <Link to="/login" className="text-purple-300 hover:text-purple-200 font-semibold">Log in</Link>
+        <p className="text-center text-xs text-cyan-400/50 mt-5">
+          Already a member? <Link to="/login" className="text-cyan-300 hover:text-slate-200 font-semibold">Log in</Link>
         </p>
       </motion.div>
     </div>

@@ -38,14 +38,14 @@ export default function OrderMenu() {
   };
 
   if (loading && menuItems.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Loading cafe menu...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Loading cafe menu...</div>;
   }
 
   return (
     <div className="space-y-5">
       <FadeIn>
-        <h1 className="font-display text-lg font-bold text-purple-100">Order Food & Drinks</h1>
-        <p className="text-sm text-purple-400/50 mt-1">Delivered right to your station</p>
+        <h1 className="font-display text-lg font-bold text-slate-100">Order Food & Drinks</h1>
+        <p className="text-sm text-cyan-400/50 mt-1">Delivered right to your station</p>
       </FadeIn>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -53,8 +53,8 @@ export default function OrderMenu() {
           <button key={c} onClick={() => setCat(c)}
             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
               cat === c
-                ? "bg-gradient-to-r from-purple-900/60 to-pink-900/30 text-purple-200 border-purple-600/40"
-                : "text-purple-400/50 border-purple-900/30 hover:text-purple-300"
+                ? "bg-gradient-to-r from-cyan-950/60 to-violet-950/30 text-slate-200 border-cyan-800/40"
+                : "text-cyan-400/50 border-cyan-950/30 hover:text-cyan-300"
             }`}>
             {c}
           </button>

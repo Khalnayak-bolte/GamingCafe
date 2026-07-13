@@ -75,14 +75,14 @@ export default function BookStation() {
   };
 
   if (loading && stations.length === 0) {
-    return <div className="text-center py-20 text-purple-400 font-semibold">Finding best stations...</div>;
+    return <div className="text-center py-20 text-cyan-400 font-semibold">Finding best stations...</div>;
   }
 
   return (
     <div className="space-y-5">
       <FadeIn>
-        <h1 className="font-display text-lg font-bold text-purple-100">Book a Station</h1>
-        <p className="text-sm text-purple-400/50 mt-1">Pick your zone and grab a PC</p>
+        <h1 className="font-display text-lg font-bold text-slate-100">Book a Station</h1>
+        <p className="text-sm text-cyan-400/50 mt-1">Pick your zone and grab a PC</p>
       </FadeIn>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -90,8 +90,8 @@ export default function BookStation() {
           <button key={z} onClick={() => setZone(z)}
             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
               zone === z
-                ? "bg-gradient-to-r from-purple-900/60 to-pink-900/30 text-purple-200 border-purple-600/40"
-                : "text-purple-400/50 border-purple-900/30 hover:text-purple-300"
+                ? "bg-gradient-to-r from-cyan-950/60 to-violet-950/30 text-slate-200 border-cyan-800/40"
+                : "text-cyan-400/50 border-cyan-950/30 hover:text-cyan-300"
             }`}>
             {z}
           </button>
@@ -117,9 +117,9 @@ export default function BookStation() {
           {[1, 2, 3, 4].map(h => <option key={h} value={h}>{h} hour{h > 1 ? "s" : ""}</option>)}
         </FormSelect>
         {selected && (
-          <div className="flex items-center justify-between text-sm pt-2 border-t border-purple-900/30">
-            <span className="text-purple-400/60">Estimated Total</span>
-            <span className="font-mono-game text-purple-200 font-bold">₹{selected.rate * duration}</span>
+          <div className="flex items-center justify-between text-sm pt-2 border-t border-cyan-950/30">
+            <span className="text-cyan-400/60">Estimated Total</span>
+            <span className="font-mono-game text-slate-200 font-bold">₹{selected.rate * duration}</span>
           </div>
         )}
       </Modal>

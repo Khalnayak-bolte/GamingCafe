@@ -41,40 +41,40 @@ export default function Membership() {
   return (
     <div className="space-y-6">
       <FadeIn>
-        <h1 className="font-display text-lg font-bold text-purple-100">Rewards & Membership</h1>
-        <p className="text-sm text-purple-400/50 mt-1">Play more, earn more</p>
+        <h1 className="font-display text-lg font-bold text-slate-100">Rewards & Membership</h1>
+        <p className="text-sm text-cyan-400/50 mt-1">Play more, earn more</p>
       </FadeIn>
 
       <FadeIn delay={0.1}>
-        <Card className="p-5 bg-gradient-to-br from-purple-950/70 to-pink-950/30 border-purple-700/30">
+        <Card className="p-5 bg-gradient-to-br from-cyan-950/70 to-violet-950/30 border-cyan-800/30">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs text-purple-400/50 uppercase tracking-widest">Current Tier</div>
+              <div className="text-xs text-cyan-400/50 uppercase tracking-widest">Current Tier</div>
               <div className="font-display text-xl font-bold gradient-text mt-1">{tier}</div>
             </div>
             <Badge status={tier} />
           </div>
           {nextInfo ? (
             <>
-              <div className="flex items-center justify-between text-xs text-purple-400/60 mb-1.5">
+              <div className="flex items-center justify-between text-xs text-cyan-400/60 mb-1.5">
                 <span>{points} pts</span>
                 <span>{nextInfo.need} pts for {nextInfo.next}</span>
               </div>
-              <div className="h-2 rounded-full bg-purple-950/80 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-neon-purple to-neon-pink rounded-full transition-all"
+              <div className="h-2 rounded-full bg-cyan-950/80 overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-neon-cyan to-neon-violet rounded-full transition-all"
                   style={{ width: `${progress}%` }} />
               </div>
             </>
           ) : (
-            <div className="text-xs text-purple-400/50">You've reached the top tier 👑</div>
+            <div className="text-xs text-cyan-400/50">You've reached the top tier 👑</div>
           )}
         </Card>
       </FadeIn>
 
       <div className="grid grid-cols-3 gap-3">
-        <StatCard label="Points" value={points} icon="⭐" color="purple" delay={0} />
-        <StatCard label="Hours Played" value={user?.hours ?? 0} icon="⏱️" color="pink" delay={0.05} />
-        <StatCard label="Total Spent" value={`₹${user?.spent ?? 0}`} icon="💳" color="violet" delay={0.1} />
+        <StatCard label="Points" value={points} icon="⭐" color="cyan" delay={0} />
+        <StatCard label="Hours Played" value={user?.hours ?? 0} icon="⏱️" color="gold" delay={0.05} />
+        <StatCard label="Total Spent" value={`₹${user?.spent ?? 0}`} icon="💳" color="gold" delay={0.1} />
       </div>
 
       <div>
@@ -83,20 +83,20 @@ export default function Membership() {
           {orders.map(o => (
             <StaggerItem key={o.id}>
               <Card className="p-4 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-purple-900/40 flex items-center justify-center text-base flex-shrink-0">🧾</div>
+                <div className="w-10 h-10 rounded-xl bg-cyan-950/40 flex items-center justify-center text-base flex-shrink-0">🧾</div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-purple-100 truncate">{o.items}</div>
-                  <div className="text-xs text-purple-400/50">{o.date}</div>
+                  <div className="text-sm font-semibold text-slate-100 truncate">{o.items}</div>
+                  <div className="text-xs text-cyan-400/50">{o.date}</div>
                 </div>
                 <div className="text-right flex-shrink-0 space-y-1">
-                  <div className="font-mono-game text-sm text-purple-300">₹{o.amount}</div>
+                  <div className="font-mono-game text-sm text-cyan-300">₹{o.amount}</div>
                   <Badge status={o.status} />
                 </div>
               </Card>
             </StaggerItem>
           ))}
           {!loading && orders.length === 0 && (
-            <p className="text-sm text-purple-400/50 text-center py-10">No recent orders found.</p>
+            <p className="text-sm text-cyan-400/50 text-center py-10">No recent orders found.</p>
           )}
         </StaggerList>
       </div>

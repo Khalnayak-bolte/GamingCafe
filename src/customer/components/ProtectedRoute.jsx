@@ -6,11 +6,11 @@ export default function ProtectedRoute({ allowedRoles }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center text-purple-400 gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-xl shadow-neon-purple animate-pulse">
+      <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center text-cyan-400 gap-3">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xl shadow-neon-cyan animate-pulse">
           🎮
         </div>
-        <span className="text-xs font-semibold tracking-wider text-purple-400/70">SYNCING GAMER DATA...</span>
+        <span className="text-xs font-semibold tracking-wider text-cyan-400/70">SYNCING GAMER DATA...</span>
       </div>
     );
   }
