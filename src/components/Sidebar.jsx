@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutDashboard, Monitor, Package, UtensilsCrossed, Calendar, Users, UserCog, BarChart3, Settings, X, CreditCard } from "lucide-react";
 
@@ -35,28 +36,8 @@ const navGroups = [
 export default function Sidebar({ current, onChange, badges, mobileOpen, onClose }) {
   return (
     <>
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 z-40 lg:hidden"
-            onClick={onClose}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Sidebar panel */}
-      <motion.aside
-        initial={false}
-        animate={{ x: mobileOpen ? 0 : undefined }}
-        className={`
-          fixed top-0 left-0 bottom-0 w-64 flex flex-col z-50
-          bg-bg-secondary border-r border-cyan-950/30
-          transition-transform duration-300
-          ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-        `}
-      >
+      {/* DESKTOP SIDEBAR (Visible only on lg screens) */}
+      <aside className="hidden lg:flex fixed top-0 left-0 bottom-0 w-64 flex-col z-40 bg-bg-secondary border-r border-cyan-950/30">
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 py-5 border-b border-cyan-950/30">
           <motion.div
@@ -70,9 +51,6 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
             <div className="font-display text-sm font-bold gradient-text tracking-wider">NEON ARENA</div>
             <div className="text-[10px] text-cyan-400/50 tracking-widest uppercase">Gaming Cafe Mgmt</div>
           </div>
-          <button onClick={onClose} className="ml-auto lg:hidden text-cyan-400 hover:text-cyan-200 p-1">
-            <X size={16} />
-          </button>
         </div>
 
         {/* Nav */}
@@ -88,7 +66,7 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
                   return (
                     <motion.button
                       key={item.id}
-                      onClick={() => { onChange(item.id); onClose(); }}
+                      onClick={() => { onChange(item.id); }}
                       whileHover={{ x: 2 }}
                       whileTap={{ scale: 0.98 }}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all relative group
@@ -141,7 +119,80 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
             </div>
           </div>
         </div>
-      </motion.aside>
+      </aside>
+
+      {/* MOBILE POPUP MENU CONSOLE (Full screen popup on click) */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed inset-0 z-50 lg:hidden bg-bg-primary/98 bg-grid overflow-y-auto flex flex-col p-6"
+          >
+            {/* Header */}
+            <div className="flex items-center gap-3 py-3 border-b border-cyan-950/30 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-lg shadow-neon-cyan flex-shrink-0">🎮</div>
+              <div>
+                <div className="font-display text-sm font-bold gradient-text tracking-wider">NEON ARENA</div>
+                <div className="text-[10px] text-cyan-400/50 tracking-widest uppercase">Console Navigation</div>
+              </div>
+              <button onClick={onClose} className="ml-auto p-2 glass border border-cyan-950/30 rounded-xl text-cyan-400 hover:text-cyan-200">
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Menu Grid */}
+            <div className="grid grid-cols-2 gap-3.5 flex-1 pb-4">
+              {navGroups.flatMap(g => g.items).map((item, idx) => {
+                const Icon = item.icon;
+                const isActive = current === item.id;
+                const badgeCount = item.badge ? badges[item.badge] : 0;
+                return (
+                  <motion.button
+                    key={item.id}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.03, type: "spring", stiffness: 180, damping: 15 }}
+                    onClick={() => { onChange(item.id); onClose(); }}
+                    className={`relative p-4 rounded-2xl border flex flex-col items-center justify-center text-center gap-3.5 transition-all cursor-pointer h-28
+                      ${isActive
+                        ? "bg-gradient-to-br from-cyan-950/80 to-violet-950/50 border-cyan-500/50 shadow-neon-sm text-cyan-200"
+                        : "glass border-cyan-950/30 text-cyan-400/60 hover:border-cyan-800/40 hover:text-cyan-300"
+                      }`}
+                  >
+                    <div className={`p-2.5 rounded-xl ${isActive ? "bg-cyan-500/20 text-cyan-300" : "bg-cyan-950/20 text-cyan-500/50"}`}>
+                      <Icon size={20} />
+                    </div>
+                    <span className="text-[10px] font-bold tracking-widest uppercase font-display">{item.label}</span>
+                    {badgeCount > 0 && (
+                      <span className="absolute top-2.5 right-2.5 bg-gradient-to-r from-neon-cyan to-neon-violet text-black text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-neon-sm">
+                        {badgeCount}
+                      </span>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div className="border-t border-cyan-950/30 mt-auto pt-5 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xs font-bold text-black font-display">YA</div>
+                <div>
+                  <div className="text-xs font-semibold text-cyan-200">Yash Rajbhar</div>
+                  <div className="text-[10px] text-cyan-400/50">Manager · Admin</div>
+                </div>
+              </div>
+              <div className="flex flex-col items-end">
+                <span className="text-[9px] text-cyan-500/40 uppercase tracking-widest mb-0.5">Live Time</span>
+                <LiveClock />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
@@ -152,7 +203,5 @@ function LiveClock() {
     const t = setInterval(() => setTime(new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })), 1000);
     return () => clearInterval(t);
   }, []);
-  return <span className="ml-auto font-mono-game text-xs text-cyan-400">{time}</span>;
+  return <span className="ml-auto font-mono-game text-xs text-cyan-400 font-bold">{time}</span>;
 }
-
-import React, { useState, useEffect } from "react";
