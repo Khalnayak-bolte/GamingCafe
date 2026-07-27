@@ -36,10 +36,17 @@ export default function CustomerApp() {
           )}
         </button>
 
-        <Link to="/profile"
-          className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xs font-bold text-black shadow-neon-sm font-display">
-          {user?.avatar || "G"}
-        </Link>
+        {user ? (
+          <Link to="/profile"
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xs font-bold text-black shadow-neon-sm font-display">
+            {user?.avatar || "G"}
+          </Link>
+        ) : (
+          <Link to="/login"
+            className="px-3 py-1.5 rounded-xl border border-cyan-500/50 text-cyan-400 hover:text-cyan-200 text-xs font-semibold font-display shadow-neon-sm transition-all">
+            Login
+          </Link>
+        )}
       </header>
 
       <main className="relative z-10 p-5 lg:p-6 max-w-3xl mx-auto">

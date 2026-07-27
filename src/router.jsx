@@ -29,10 +29,12 @@ export default function AppRouter() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
 
-          {/* Customer panel (protected) */}
-          <Route element={<ProtectedRoute allowedRoles={["customer", "staff", "admin"]} />}>
-            <Route path="/" element={<CustomerApp />}>
-              <Route index element={<Home />} />
+          {/* Customer panel (Public layout shell and Home page) */}
+          <Route path="/" element={<CustomerApp />}>
+            <Route index element={<Home />} />
+
+            {/* Protected customer pages (requires login) */}
+            <Route element={<ProtectedRoute allowedRoles={["customer", "staff", "admin"]} />}>
               <Route path="book" element={<BookStation />} />
               <Route path="bookings" element={<MyBookings />} />
               <Route path="menu" element={<OrderMenu />} />
