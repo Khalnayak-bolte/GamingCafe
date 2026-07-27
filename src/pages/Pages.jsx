@@ -159,7 +159,7 @@ export function Inventory() {
           <NeonBtn onClick={handleAddItem}>Add Item</NeonBtn>
         </>}>
         <FormInput label="Item Name" placeholder="e.g. RGB Gaming Mouse" value={addName} onChange={e => setAddName(e.target.value)} />
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <FormSelect label="Category" value={addCategory} onChange={e => setAddCategory(e.target.value)}>
             {["Peripherals","Hardware","Accessories","Furniture","Network","Maintenance"].map(c=><option key={c}>{c}</option>)}
           </FormSelect>
@@ -322,7 +322,7 @@ export function Menu() {
           <NeonBtn onClick={handleAddMenuItem}>Add to Menu</NeonBtn>
         </>}>
         <FormInput label="Item Name" placeholder="e.g. Energy Boost Pack" value={addName} onChange={e => setAddName(e.target.value)} />
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <FormSelect label="Category" value={addCategory} onChange={e => setAddCategory(e.target.value)}>
             {["Food","Beverages","Snacks","Combos"].map(c=><option key={c}>{c}</option>)}
           </FormSelect>
@@ -495,7 +495,7 @@ export function Bookings() {
           <NeonBtn onClick={handleAddBooking}>Confirm Booking</NeonBtn>
         </>}>
         <FormInput label="Member Name" placeholder="e.g. Sarah Khan" value={addMemberName} onChange={e => setAddMemberName(e.target.value)} />
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <FormInput label="Date" type="text" placeholder="Today / Tomorrow" value={addDate} onChange={e => setAddDate(e.target.value)} />
           <FormInput label="Time" type="text" placeholder="e.g. 15:00" value={addTime} onChange={e => setAddTime(e.target.value)} />
           <FormSelect label="Station" value={addStationName} onChange={e => setAddStationName(e.target.value)}>
@@ -638,7 +638,7 @@ export function Members() {
           <NeonBtn variant="secondary" onClick={() => setAddOpen(false)}>Cancel</NeonBtn>
           <NeonBtn onClick={handleAddMember}>Register</NeonBtn>
         </>}>
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <FormInput label="Full Name" placeholder="e.g. Sarah Khan" value={addName} onChange={e => setAddName(e.target.value)} />
           <FormInput label="Email" type="email" placeholder="email@example.com" value={addEmail} onChange={e => setAddEmail(e.target.value)} />
           <FormInput label="Phone" type="tel" placeholder="+91 XXXXX XXXXX" value={addPhone} onChange={e => setAddPhone(e.target.value)} />
@@ -777,7 +777,7 @@ export function Staff() {
           <NeonBtn variant="secondary" onClick={() => setAddOpen(false)}>Cancel</NeonBtn>
           <NeonBtn onClick={handleAddStaff}>Add Staff</NeonBtn>
         </>}>
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <FormInput label="Full Name" placeholder="Employee name" value={addName} onChange={e => setAddName(e.target.value)} />
           <FormSelect label="Role" value={addRole} onChange={e => setAddRole(e.target.value)}>
             {["Manager","Tech Support","Cashier","Cafe Staff","Security"].map(r=><option key={r}>{r}</option>)}
@@ -966,7 +966,7 @@ export function Settings() {
           <Card className="p-5">
             <SectionHeader title="☕ Cafe Information" />
             <FormInput label="Cafe Name" defaultValue="NeonArena Gaming Cafe" />
-            <div className="grid grid-cols-2 gap-x-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
               <FormInput label="Phone" defaultValue="+91 98765 43210" />
               <FormInput label="Email" defaultValue="admin@neonarena.in" />
               <FormInput label="Opening Time" type="time" defaultValue="10:00" />
