@@ -35,14 +35,19 @@ export default function Profile() {
 
   return (
     <div className="space-y-6">
-      <FadeIn className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl font-bold text-white shadow-neon-cyan">
-          {user?.avatar || "G"}
+      <FadeIn className="flex items-center gap-4 justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl font-bold text-white shadow-neon-cyan">
+            {user?.avatar || "G"}
+          </div>
+          <div>
+            <h1 className="font-display text-lg font-bold text-slate-100">{user?.name}</h1>
+            <p className="text-sm text-cyan-400/50">{user?.email}</p>
+          </div>
         </div>
-        <div>
-          <h1 className="font-display text-lg font-bold text-slate-100">{user?.name}</h1>
-          <p className="text-sm text-cyan-400/50">{user?.email}</p>
-        </div>
+        <NeonBtn variant="danger" size="sm" onClick={handleLogout}>
+          Log Out
+        </NeonBtn>
       </FadeIn>
 
       <div>
@@ -68,10 +73,6 @@ export default function Profile() {
           </div>
         </Card>
       </div>
-
-      <NeonBtn variant="danger" className="w-full justify-center" onClick={handleLogout}>
-        Log Out
-      </NeonBtn>
     </div>
   );
 }
