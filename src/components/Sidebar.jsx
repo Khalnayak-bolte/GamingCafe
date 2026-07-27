@@ -129,16 +129,16 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 z-50 lg:hidden bg-bg-primary/98 bg-grid overflow-y-auto flex flex-col p-6"
+            className="fixed inset-0 z-50 lg:hidden bg-bg-primary bg-grid overflow-y-auto flex flex-col p-6"
           >
             {/* Header */}
-            <div className="flex items-center gap-3 py-3 border-b border-cyan-950/30 mb-6">
+            <div className="flex items-center gap-3 py-3 border-b border-cyan-800/40 mb-6">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-lg shadow-neon-cyan flex-shrink-0">🎮</div>
               <div>
-                <div className="font-display text-sm font-bold gradient-text tracking-wider">NEON ARENA</div>
-                <div className="text-[10px] text-cyan-400/50 tracking-widest uppercase">Console Navigation</div>
+                <div className="font-display text-sm font-bold text-slate-100 tracking-wider">NEON ARENA</div>
+                <div className="text-[10px] text-cyan-400 font-bold tracking-widest uppercase">Console Navigation</div>
               </div>
-              <button onClick={onClose} className="ml-auto p-2 glass border border-cyan-950/30 rounded-xl text-cyan-400 hover:text-cyan-200">
+              <button onClick={onClose} className="ml-auto p-2 glass border border-cyan-800/40 rounded-xl text-cyan-400 hover:text-cyan-200">
                 <X size={18} />
               </button>
             </div>
@@ -158,16 +158,16 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
                     onClick={() => { onChange(item.id); onClose(); }}
                     className={`relative p-4 rounded-2xl border flex flex-col items-center justify-center text-center gap-3.5 transition-all cursor-pointer h-28
                       ${isActive
-                        ? "bg-gradient-to-br from-cyan-950/80 to-violet-950/50 border-cyan-500/50 shadow-neon-sm text-cyan-200"
-                        : "glass border-cyan-950/30 text-cyan-400/60 hover:border-cyan-800/40 hover:text-cyan-300"
+                        ? "bg-gradient-to-r from-neon-cyan to-neon-violet border-transparent shadow-neon-cyan text-black"
+                        : "bg-bg-secondary border-cyan-800/60 text-slate-100 hover:border-cyan-500/60"
                       }`}
                   >
-                    <div className={`p-2.5 rounded-xl ${isActive ? "bg-cyan-500/20 text-cyan-300" : "bg-cyan-950/20 text-cyan-500/50"}`}>
+                    <div className={`p-2.5 rounded-xl ${isActive ? "bg-white/40 text-black" : "bg-cyan-950/40 text-cyan-400"}`}>
                       <Icon size={20} />
                     </div>
-                    <span className="text-[10px] font-bold tracking-widest uppercase font-display">{item.label}</span>
+                    <span className={`text-[10px] font-bold tracking-widest uppercase font-display ${isActive ? "text-black font-extrabold" : "text-slate-200"}`}>{item.label}</span>
                     {badgeCount > 0 && (
-                      <span className="absolute top-2.5 right-2.5 bg-gradient-to-r from-neon-cyan to-neon-violet text-black text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-neon-sm">
+                      <span className="absolute top-2.5 right-2.5 bg-gradient-to-r from-neon-cyan to-neon-violet text-black text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-neon-sm border border-black/10">
                         {badgeCount}
                       </span>
                     )}
@@ -177,16 +177,16 @@ export default function Sidebar({ current, onChange, badges, mobileOpen, onClose
             </div>
 
             {/* Footer */}
-            <div className="border-t border-cyan-950/30 mt-auto pt-5 flex items-center justify-between">
+            <div className="border-t border-cyan-800/40 mt-auto pt-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-xs font-bold text-black font-display">YA</div>
                 <div>
-                  <div className="text-xs font-semibold text-cyan-200">Yash Rajbhar</div>
-                  <div className="text-[10px] text-cyan-400/50">Manager · Admin</div>
+                  <div className="text-xs font-bold text-slate-100">Yash Rajbhar</div>
+                  <div className="text-[10px] text-cyan-400 font-semibold">Manager · Admin</div>
                 </div>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-[9px] text-cyan-500/40 uppercase tracking-widest mb-0.5">Live Time</span>
+                <span className="text-[9px] text-slate-400 uppercase tracking-widest mb-0.5">Live Time</span>
                 <LiveClock />
               </div>
             </div>
