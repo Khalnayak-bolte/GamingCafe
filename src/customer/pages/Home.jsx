@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn, StaggerList, StaggerItem, NeonBtn, SectionHeader } from "../../components/UI";
@@ -126,6 +126,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [available, setAvailable] = useState(0);
   const [showIntro, setShowIntro] = useState(!introPlayed);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     supabase
@@ -136,6 +137,29 @@ export default function Home() {
         if (!error) setAvailable(count || 0);
       });
   }, []);
+
+  // Shield block detection & Safety liveness check
+  useEffect(() => {
+    if (!showIntro) return;
+
+    // Safety timeout: If video doesn't play within 2s, automatically skip to avoid black screen hang
+    const timer = setTimeout(() => {
+      if (videoRef.current && videoRef.current.paused) {
+        console.warn("Autoplay is blocked or stuck. Skipping splash intro.");
+        handleIntroEnd();
+      }
+    }, 2000);
+
+    // Attempt programmatic play to catch strict browser restrictions (e.g. Brave)
+    if (videoRef.current) {
+      videoRef.current.play().catch((err) => {
+        console.warn("Autoplay promise rejected (blocked):", err);
+        handleIntroEnd();
+      });
+    }
+
+    return () => clearTimeout(timer);
+  }, [showIntro]);
 
   const handleIntroEnd = () => {
     setShowIntro(false);
@@ -154,6 +178,7 @@ export default function Home() {
           >
             {/* Custom Intro video background with online fallback */}
             <video
+              ref={videoRef}
               src="/assets/intro.mp4"
               poster="/assets/intro.jpg"
               autoPlay
