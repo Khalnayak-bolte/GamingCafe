@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn, StaggerList, StaggerItem, NeonBtn, SectionHeader } from "../../components/UI";
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../utils/supabaseClient";
@@ -122,6 +122,10 @@ export default function Home() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [available, setAvailable] = useState(0);
+  const [showIntro, setShowIntro] = useState(() => {
+    // Only play once per session so that page navigation isn't interrupted
+    return !sessionStorage.getItem("neon_intro_played");
+  });
 
   useEffect(() => {
     supabase
@@ -133,13 +137,79 @@ export default function Home() {
       });
   }, []);
 
-  const statColors = {
-    cyan: { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "border-cyan-500/20", glow: "shadow-neon-cyan" },
-    gold: { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/20", glow: "shadow-neon-violet" },
+  const handleIntroEnd = () => {
+    setShowIntro(false);
+    sessionStorage.setItem("neon_intro_played", "true");
   };
 
   return (
-    <div className="space-y-6">
+    <>
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="fixed inset-0 z-50 bg-[#030307] flex flex-col justify-center items-center overflow-hidden"
+          >
+            {/* Intro video background */}
+            <video
+              src="https://assets.mixkit.co/videos/preview/mixkit-cyberpunk-neon-city-street-40036-large.mp4"
+              autoPlay
+              muted
+              playsInline
+              onEnded={handleIntroEnd}
+              onError={handleIntroEnd} // Fallback to homepage contents if video fails to load
+              className="absolute w-full h-full object-cover opacity-80"
+            />
+            
+            {/* Dark vignettes */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#030307] via-transparent to-[#030307]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#030307] via-transparent to-[#030307]" />
+
+            {/* Glowing HUD branding */}
+            <div className="absolute z-10 text-center space-y-4">
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-4xl shadow-neon-cyan mb-2"
+              >
+                🎮
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="font-display text-2xl font-extrabold tracking-[0.25em] text-white"
+              >
+                NEON ARENA
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8, duration: 0.8 }}
+                className="text-xs font-mono-game text-cyan-400 tracking-widest uppercase"
+              >
+                Initializing esports environment...
+              </motion.p>
+            </div>
+
+            {/* Skip Intro controls */}
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5 }}
+              onClick={handleIntroEnd}
+              className="absolute bottom-10 right-10 z-20 px-5 py-2.5 glass border border-cyan-800/40 rounded-xl text-xs font-bold font-display uppercase tracking-widest text-cyan-400 hover:text-white hover:border-cyan-500 hover:shadow-neon-cyan transition-all"
+            >
+              Skip Intro ➔
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="space-y-6">
       <FadeIn>
         <h1 className="font-display text-lg font-bold text-slate-100 flex items-center gap-2">
           Hey <span className="gradient-text">{user?.name?.split(" ")[0] || "Gamer"}</span> 👋
@@ -238,5 +308,6 @@ export default function Home() {
         </TiltCard>
       </div>
     </div>
+  </>
   );
 }
