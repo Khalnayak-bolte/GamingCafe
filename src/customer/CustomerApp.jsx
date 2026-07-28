@@ -49,7 +49,7 @@ export default function CustomerApp() {
         )}
       </header>
 
-      <main className="relative z-10 p-5 lg:p-6 max-w-3xl mx-auto">
+      <main className="relative z-10 p-5 pb-28 lg:p-6 lg:pb-6 max-w-3xl mx-auto">
         <AnimatePresence mode="wait">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
