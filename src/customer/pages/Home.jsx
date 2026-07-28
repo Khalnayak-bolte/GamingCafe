@@ -41,7 +41,7 @@ function TiltCard({ children, className = "", onClick }) {
         scale: active ? 1.02 : 1,
         z: active ? 15 : 0
       }}
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+      transition={{ type: "spring", stiffness: 90, damping: 22 }}
       style={{ transformStyle: "preserve-3d" }}
       className={`rounded-2xl glass border transition-all duration-300 relative overflow-hidden ${
         onClick ? "cursor-pointer hover:border-cyan-500/50 hover:shadow-neon-cyan" : "hover:border-cyan-800/40"
@@ -77,7 +77,7 @@ const HologramPC = () => (
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       animate={{ y: [-3, 3, -3] }}
-      transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+      transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
       className="drop-shadow-[0_0_12px_rgba(0,240,255,0.55)] z-10"
     >
       {/* Screen back case */}
@@ -110,7 +110,7 @@ const HologramPC = () => (
       viewBox="0 0 100 100"
       className="absolute inset-0 pointer-events-none opacity-30"
       animate={{ rotate: 360 }}
-      transition={{ repeat: Infinity, duration: 9, ease: "linear" }}
+      transition={{ repeat: Infinity, duration: 18, ease: "linear" }}
     >
       <circle cx="50" cy="50" r="40" stroke="#00f0ff" strokeWidth="1" strokeDasharray="8, 6" />
       <circle cx="50" cy="50" r="30" stroke="#8b00ff" strokeWidth="0.5" strokeDasharray="2, 8" />
@@ -149,17 +149,28 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
             className="fixed inset-0 z-50 bg-[#030307] flex flex-col justify-center items-center overflow-hidden"
           >
-            {/* Intro video background */}
+            {/* Custom Intro video background with online fallback */}
             <video
-              src="https://assets.mixkit.co/videos/preview/mixkit-cyberpunk-neon-city-street-40036-large.mp4"
+              src="/assets/intro.mp4"
+              poster="/assets/intro.jpg"
               autoPlay
               muted
               playsInline
               onEnded={handleIntroEnd}
-              onError={handleIntroEnd} // Fallback to homepage contents if video fails to load
+              onError={(e) => {
+                const videoEl = e.currentTarget;
+                const fallbackUrl = "https://assets.mixkit.co/videos/preview/mixkit-cyberpunk-neon-city-street-40036-large.mp4";
+                if (videoEl.src !== fallbackUrl && !videoEl.src.includes(fallbackUrl)) {
+                  videoEl.src = fallbackUrl;
+                  videoEl.load();
+                  videoEl.play().catch(() => handleIntroEnd());
+                } else {
+                  handleIntroEnd();
+                }
+              }}
               className="absolute w-full h-full object-cover opacity-80"
             />
             
@@ -172,7 +183,7 @@ export default function Home() {
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
+                transition={{ duration: 1.8, ease: "easeOut" }}
                 className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-4xl shadow-neon-cyan mb-2"
               >
                 🎮
@@ -180,7 +191,7 @@ export default function Home() {
               <motion.h1
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8 }}
+                transition={{ delay: 0.6, duration: 1.2 }}
                 className="font-display text-2xl font-extrabold tracking-[0.25em] text-white"
               >
                 NEON ARENA
@@ -188,7 +199,7 @@ export default function Home() {
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.8 }}
+                transition={{ delay: 1.2, duration: 1.2 }}
                 className="text-xs font-mono-game text-cyan-400 tracking-widest uppercase"
               >
                 Initializing esports environment...
@@ -199,7 +210,7 @@ export default function Home() {
             <motion.button
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
+              transition={{ delay: 2.0 }}
               onClick={handleIntroEnd}
               className="absolute bottom-10 right-10 z-20 px-5 py-2.5 glass border border-cyan-800/40 rounded-xl text-xs font-bold font-display uppercase tracking-widest text-cyan-400 hover:text-white hover:border-cyan-500 hover:shadow-neon-cyan transition-all"
             >
