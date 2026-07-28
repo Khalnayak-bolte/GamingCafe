@@ -118,14 +118,14 @@ const HologramPC = () => (
   </div>
 );
 
+// Module-level variable to track if the intro was played in the current tab session
+let introPlayed = false;
+
 export default function Home() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [available, setAvailable] = useState(0);
-  const [showIntro, setShowIntro] = useState(() => {
-    // Only play once per session so that page navigation isn't interrupted
-    return !sessionStorage.getItem("neon_intro_played");
-  });
+  const [showIntro, setShowIntro] = useState(!introPlayed);
 
   useEffect(() => {
     supabase
@@ -139,7 +139,7 @@ export default function Home() {
 
   const handleIntroEnd = () => {
     setShowIntro(false);
-    sessionStorage.setItem("neon_intro_played", "true");
+    introPlayed = true;
   };
 
   return (
