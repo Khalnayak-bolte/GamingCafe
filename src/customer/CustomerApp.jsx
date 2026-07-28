@@ -13,7 +13,7 @@ export default function CustomerApp() {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-bg-primary bg-grid relative overflow-x-hidden pb-20 lg:pb-0">
+    <div className="min-h-screen bg-bg-primary bg-grid relative overflow-x-hidden pb-28 lg:pb-0">
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none z-0"
         style={{ background: "radial-gradient(circle, rgba(0,240,255,0.04) 0%, transparent 70%)" }} />
 

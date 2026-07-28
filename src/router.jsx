@@ -16,6 +16,8 @@ import MyBookings from "./customer/pages/MyBookings.jsx";
 import OrderMenu from "./customer/pages/OrderMenu.jsx";
 import Membership from "./customer/pages/Membership.jsx";
 import Profile from "./customer/pages/Profile.jsx";
+import About from "./customer/pages/About.jsx";
+import Contact from "./customer/pages/Contact.jsx";
 
 export default function AppRouter() {
   const { toasts, addToast } = useToast();
@@ -32,6 +34,8 @@ export default function AppRouter() {
           {/* Customer panel (Public layout shell and Home page) */}
           <Route path="/" element={<CustomerApp />}>
             <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+            <Route path="contact" element={<Contact />} />
 
             {/* Protected customer pages (requires login) */}
             <Route element={<ProtectedRoute allowedRoles={["customer", "staff", "admin"]} />}>

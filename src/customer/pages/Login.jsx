@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { FormInput, NeonBtn } from "../../components/UI";
 import { useAuth } from "../../context/AuthContext";
@@ -57,6 +58,9 @@ export default function Login() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-sm glass rounded-2xl border border-cyan-950/30 p-6">
+        <Link to="/" className="absolute top-4 left-4 p-1.5 rounded-lg text-cyan-400 hover:text-cyan-200 transition-colors glass border border-cyan-950/30 z-20">
+          <ArrowLeft size={14} />
+        </Link>
         <div className="text-center mb-6">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center text-2xl shadow-neon-cyan mb-3">
             🎮

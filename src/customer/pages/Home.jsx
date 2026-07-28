@@ -77,6 +77,16 @@ export default function Home() {
           <div className="text-sm font-semibold text-slate-100">Rewards</div>
           <div className="text-xs text-cyan-400/50">Redeem your points</div>
         </Card>
+        <Card onClick={() => navigate("/about")} className="p-4 text-center cursor-pointer">
+          <div className="text-2xl mb-1">ℹ️</div>
+          <div className="text-sm font-semibold text-slate-100">About Us</div>
+          <div className="text-xs text-cyan-400/50">Learn about our Arena</div>
+        </Card>
+        <Card onClick={() => navigate("/contact")} className="p-4 text-center cursor-pointer">
+          <div className="text-2xl mb-1">📞</div>
+          <div className="text-sm font-semibold text-slate-100">Contact</div>
+          <div className="text-xs text-cyan-400/50">Get in touch with staff</div>
+        </Card>
       </div>
     </div>
   );
