@@ -13,12 +13,12 @@ export default function CustomerApp() {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-bg-primary bg-grid relative overflow-x-hidden pb-28 lg:pb-0">
+    <div className="h-screen flex flex-col bg-bg-primary bg-grid relative overflow-hidden">
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none z-0"
         style={{ background: "radial-gradient(circle, rgba(0,240,255,0.04) 0%, transparent 70%)" }} />
 
       {/* Topbar */}
-      <header className="sticky top-0 z-30 h-16 glass border-b border-cyan-950/30 flex items-center px-5 gap-4">
+      <header className="z-30 h-16 glass border-b border-cyan-950/30 flex items-center px-5 gap-4 flex-shrink-0">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-lg">🎮</span>
           <span className="font-display text-sm font-bold gradient-text tracking-wider">NEON ARENA</span>
@@ -49,10 +49,11 @@ export default function CustomerApp() {
         )}
       </header>
 
-      <main className="relative z-10 p-5 pb-28 lg:p-6 lg:pb-6 max-w-3xl mx-auto">
+      <main className="flex-1 overflow-y-auto p-5 max-w-3xl w-full mx-auto relative z-10">
         <AnimatePresence mode="wait">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="pb-5">
             <Outlet />
           </motion.div>
         </AnimatePresence>

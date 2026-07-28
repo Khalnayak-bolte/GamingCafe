@@ -11,7 +11,7 @@ const tabs = [
 
 export default function CustomerNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 glass border-t border-cyan-950/30 flex items-center justify-around px-2 py-2 max-w-3xl mx-auto lg:rounded-t-2xl lg:border lg:border-b-0 lg:mb-0">
+    <nav className="w-full flex-shrink-0 z-40 glass border-t border-cyan-950/30 flex items-center justify-around px-2 py-2 max-w-3xl mx-auto lg:rounded-t-2xl lg:border lg:border-b-0">
       {tabs.map(tab => {
         const Icon = tab.icon;
         return (
